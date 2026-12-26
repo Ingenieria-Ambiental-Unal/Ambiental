@@ -1,7 +1,7 @@
 /* Service worker del portal · Ambiental UNAL Medellín
    Estrategia: primero la red (siempre ves lo último que publicamos) y, si no hay internet,
    la última copia guardada. No toca nada de otros dominios (Supabase, fuentes, etc.). */
-const CACHE = 'ambientalunal-v2';
+const CACHE = 'ambientalunal-v1';
 
 self.addEventListener('install', () => self.skipWaiting());
 
@@ -17,13 +17,12 @@ self.addEventListener('fetch', (evento) => {
   const peticion = evento.request;
   if (peticion.method !== 'GET') return;
   const url = new URL(peticion.url);
-  // El intercampus viene de la web de Minas: se guarda también para verlo sin internet
-  if (url.origin !== self.location.origin && !url.href.startsWith('https://ingenieria-de-minas-y-metalurgia.github.io/Minas/')) return;
+  if (url.origin !== self.location.origin) return;
 
   evento.respondWith((async () => {
     try {
       const respuesta = await fetch(peticion);
-      if (respuesta && respuesta.ok && (respuesta.type === 'basic' || respuesta.type === 'cors')) {
+      if (respuesta && respuesta.ok && respuesta.type === 'basic') {
         const copia = respuesta.clone();
         caches.open(CACHE).then((c) => c.put(peticion, copia)).catch(() => {});
       }

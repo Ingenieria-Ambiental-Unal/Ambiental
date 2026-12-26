@@ -1,7 +1,7 @@
 /* Service worker del portal · Ambiental UNAL Medellín
    Estrategia: primero la red (siempre ves lo último que publicamos) y, si no hay internet,
    la última copia guardada. No toca nada de otros dominios (Supabase, fuentes, etc.). */
-const CACHE = 'ambientalunal-v1';
+const CACHE = 'ambientalunal-v3';
 
 self.addEventListener('install', () => self.skipWaiting());
 

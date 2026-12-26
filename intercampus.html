@@ -22,14 +22,14 @@
   <div id="barra"></div>
 
   <main style="padding-top:96px">
-    <!-- Los horarios y su diseño se editan en Minas-medellin; aquí solo van los colores -->
+    <!-- Los horarios y su diseño se editan en Minas-medellin; rutas-minas.html es una copia que se actualiza sola (.github/workflows/rutas-minas.yml) -->
     <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Rutas intercampus</h1>
     <script>
       addEventListener('message', (e) => {
-        if (e.origin === 'https://minas-medellin.vercel.app' && e.data?.rutasAlto) document.getElementById('rutas-minas').style.height = `${e.data.rutasAlto}px`;
+        if (e.origin === location.origin && e.data?.rutasAlto) document.getElementById('rutas-minas').style.height = `${e.data.rutasAlto}px`;
       });
     </script>
-    <iframe id="rutas-minas" title="Rutas intercampus: horarios y mapa" src="https://minas-medellin.vercel.app/compartido/rutas?acento=d0ff01&oscuro=031d44" style="display:block;width:100%;border:0;height:2400px"></iframe>
+    <iframe id="rutas-minas" title="Rutas intercampus: horarios y mapa" src="rutas-minas.html#acento=d0ff01&oscuro=031d44" style="display:block;width:100%;border:0;height:2400px"></iframe>
     <p style="text-align:center;padding:8px 16px 32px">Horarios compartidos con Minas Medellín. <a href="https://minas-medellin.vercel.app/rutas" target="_blank" rel="noopener">Abrir las rutas en Minas Medellín</a></p>
   </main>
 

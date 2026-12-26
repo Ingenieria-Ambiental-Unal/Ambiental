@@ -18,7 +18,7 @@ const memoriaDatos = new Map();
 
 function cargarDatos(ruta) {
   if (!memoriaDatos.has(ruta)) {
-    const peticion = (ruta === 'intercampus' ? fetch('https://minas-medellin.vercel.app/datos/intercampus.json').then((r) => (r.ok ? r : Promise.reject(r))).catch(() => fetch('data/intercampus.json')) : fetch(`data/${ruta}.json`)).then((respuesta) => {
+    const peticion = fetch(`data/${ruta}.json`).then((respuesta) => {
       if (!respuesta.ok) throw new Error(`No se pudo cargar data/${ruta}.json (${respuesta.status})`);
       return respuesta.json();
     });
